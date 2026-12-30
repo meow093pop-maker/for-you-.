@@ -5,137 +5,120 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Для тебя ❤️</title>
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; background: #050505; color: #ff667d; }
-  body {
-    min-height: 100svh; display: flex; align-items: center; justify-content: center;
-    font-family: Arial, "Noto Sans", sans-serif; overflow-x: hidden;
-  }
-  .screen { width: 100%; min-height: 100svh; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; padding: 24px 10px; }
-  .intro { text-align: center; }
-  .intro p { color: #b8b8b8; font: 14px/1.5 monospace; margin: 0 0 24px; }
-  button {
-    border: 1px solid #ff4568; background: #a9002d; color: white;
-    padding: 14px 25px; font-weight: 700; letter-spacing: 1.5px;
-    cursor: pointer; box-shadow: 0 0 18px #a9002d55;
-  }
-  button:active { transform: scale(.98); }
-  .heart-wrap { width: min(94vw, 520px); display: none; }
-  .heart {
-    position: relative; width: 100%; aspect-ratio: 1.18 / 1;
-    margin: 0 auto;
-  }
-  .word {
-    position: absolute; transform: translate(-50%, -50%) scale(.72);
-    white-space: nowrap; opacity: 0; color: #ff637a;
-    font-size: clamp(7px, 2.15vw, 11px); line-height: 1;
-    font-weight: 600; text-shadow: 0 0 7px #ff173f55;
-    animation: appear .48s cubic-bezier(.18,.8,.25,1) forwards;
-  }
-  .word:nth-child(3n) { color: #ff8b9a; }
-  .word:nth-child(4n) { color: #e83b5c; }
-  .word:nth-child(7n) { color: #ffd0d6; }
-  @keyframes appear {
-    0% { opacity: 0; transform: translate(-50%, -50%) scale(.55); filter: blur(3px); }
-    70% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); filter: blur(0); }
-    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
-  }
-  .again { display: none; margin-top: 26px; padding: 10px 18px; font-size: 11px; }
-  .note { color: #777; font: 11px monospace; margin-top: 16px; text-align: center; }
-  @media (min-width: 600px) {
-    .heart-wrap { width: min(80vw, 520px); }
-    .word { font-size: 11px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .word { animation-duration: .01ms; }
-  }
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#050505;color:#ff7188}
+body{min-height:100svh;display:flex;align-items:center;justify-content:center;
+font-family:Arial,"Noto Sans",sans-serif;overflow-x:hidden}
+.screen{width:100%;min-height:100svh;display:flex;flex-direction:column;
+align-items:center;justify-content:center;padding:24px 10px}
+.intro{text-align:center}
+.intro p{color:#aaa;font:14px/1.5 monospace;margin:0 0 24px}
+button{border:1px solid #ff4568;background:#a9002d;color:#fff;padding:14px 25px;
+font-weight:700;letter-spacing:1.5px;cursor:pointer;box-shadow:0 0 18px #a9002d55}
+.heart-wrap{width:min(96vw,620px);display:none}
+.heart{position:relative;width:100%;height:auto;aspect-ratio:1.18/1;margin:auto}
+.word{position:absolute;transform:translate(-50%,-50%) scale(.7);white-space:nowrap;
+opacity:0;color:#ff637a;font-size:clamp(8px,1.8vw,11px);line-height:1;
+font-weight:600;text-shadow:0 0 7px #ff173f55;
+animation:appear .45s cubic-bezier(.18,.8,.25,1) forwards}
+.word:nth-child(3n){color:#ff8b9a}
+.word:nth-child(4n){color:#e83b5c}
+.word:nth-child(7n){color:#ffd0d6}
+@keyframes appear{
+0%{opacity:0;transform:translate(-50%,-50%) scale(.55);filter:blur(2px)}
+70%{opacity:1;transform:translate(-50%,-50%) scale(1.06);filter:blur(0)}
+100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}
+}
+.note{color:#777;font:11px monospace;margin-top:14px;text-align:center}
+.again{display:none;margin:26px auto 0;padding:10px 18px;font-size:11px}
+@media(min-width:600px){.word{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.word{animation-duration:.01ms}}
 </style>
 </head>
 <body>
 <main class="screen">
-  <section class="intro" id="intro">
-    <p>для тебя есть одно маленькое сообщение</p>
-    <button id="open">ОТКРЫТЬ СООБЩЕНИЕ ♥</button>
-  </section>
-  <section class="heart-wrap" id="heartWrap" aria-label="Сердце из фраз «я тебя люблю»">
-    <div class="heart" id="heart"></div>
-    <div class="note">♡ для тебя ♡</div>
-    <button class="again" id="again">ПОСМОТРЕТЬ ЕЩЁ РАЗ</button>
-  </section>
+<section class="intro" id="intro">
+<p>для тебя есть одно маленькое сообщение</p>
+<button id="open">ОТКРЫТЬ СООБЩЕНИЕ ♥</button>
+</section>
+<section class="heart-wrap" id="heartWrap" aria-label="Сердце из фраз о любви">
+<div class="heart" id="heart"></div>
+<div class="note">♡ для тебя ♡</div>
+<button class="again" id="again">ПОСМОТРЕТЬ ЕЩЁ РАЗ</button>
+</section>
 </main>
 <script>
-const phrases = [
-  "Я тебя люблю", "I love you", "Je t’aime", "Te amo", "Ti amo",
-  "Ich liebe dich", "Я люблю тебя", "사랑해", "愛してる", "我爱你",
-  "Seni seviyorum", "Kocham cię", "Я тебе кохаю", "Я тебя обожаю",
-  "Σ’ αγαπώ", "Anh yêu em", "Ik hou van jou", "Jag älskar dig",
-  "ฉันรักคุณ", "愛しています", "Aşkım"
+const phrases=[
+"Я тебя люблю","I love you","Je t’aime","Te amo","Ti amo","Ich liebe dich",
+"사랑해","愛してる","我爱你","Seni seviyorum","Kocham cię","Я тебе кохаю",
+"Σ’ αγαπώ","Anh yêu em","Ik hou van jou","Jag älskar dig","ฉันรักคุณ",
+"愛しています","Aşkım","Я тебя обожаю","Я люблю тебя","Te quiero"
 ];
+const heart=document.getElementById("heart");
+const intro=document.getElementById("intro");
+const wrap=document.getElementById("heartWrap");
+const again=document.getElementById("again");
+let timer;
 
-const heart = document.getElementById("heart");
-const intro = document.getElementById("intro");
-const wrap = document.getElementById("heartWrap");
-const again = document.getElementById("again");
-let timers = [];
-
-function insideHeart(x, y) {
-  // Нормализованная математическая форма сердца.
-  const yy = -y;
-  return Math.pow(x*x + yy*yy - 1, 3) - x*x*yy*yy*yy <= 0;
+function outline(){
+ const pts=[];
+ for(let i=0;i<240;i++){
+   const t=2*Math.PI*i/240;
+   const x=16*Math.pow(Math.sin(t),3);
+   const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+   pts.push({x,y});
+ }
+ return pts;
 }
-
-function buildHeart() {
-  heart.innerHTML = "";
-  timers.forEach(clearTimeout);
-  timers = [];
-
-  const rows = 17, cols = 23;
-  const points = [];
-  for (let r = 0; r < rows; r++) {
-    const y = -0.88 + r * (1.78 / (rows - 1));
-    for (let c = 0; c < cols; c++) {
-      const x = -1.22 + c * (2.44 / (cols - 1));
-      if (insideHeart(x, y)) {
-        points.push({
-          x: (x / 2.44 + .5) * 100,
-          y: ((y + .94) / 1.9) * 100
-        });
-      }
-    }
+const poly=outline();
+function inside(x,y){
+ let hit=false;
+ for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+  const a=poly[i],b=poly[j];
+  if(((a.y>y)!==(b.y>y)) &&
+    (x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)) hit=!hit;
+ }
+ return hit;
+}
+function buildHeart(){
+ heart.innerHTML="";
+ clearTimeout(timer);
+ // Regularly spaced positions make a clear, filled heart instead of a tapered triangle.
+ const points=[];
+ const dx=2.55,dy=2.7;
+ for(let y=-16.5;y<=13.5;y+=dy){
+  for(let x=-17;x<=17;x+=dx){
+   if(inside(x,y)) points.push({x,y});
   }
-
-  // Случайный порядок: фразы появляются по всему силуэту, а не строками.
-  for (let i = points.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [points[i], points[j]] = [points[j], points[i]];
-  }
-
-  points.forEach((p, i) => {
-    const el = document.createElement("span");
-    el.className = "word";
-    el.textContent = phrases[Math.floor(Math.random() * phrases.length)];
-    el.style.left = p.x + "%";
-    el.style.top = p.y + "%";
-    el.style.animationDelay = (i * 0.025) + "s";
-    heart.appendChild(el);
-  });
+ }
+ // Shuffle appearance order, while keeping the positions fixed in the heart silhouette.
+ for(let i=points.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [points[i],points[j]]=[points[j],points[i]];
+ }
+ points.forEach((p,i)=>{
+  const el=document.createElement("span");
+  el.className="word";
+  el.textContent=phrases[Math.floor(Math.random()*phrases.length)];
+  // Parametric heart bounds: x=-16..16, y=-17..13.5
+  el.style.left=((p.x+18)/36*100)+"%";
+  el.style.top=((13.5-p.y)/31*100)+"%";
+  el.style.animationDelay=(i*.025)+"s";
+  heart.appendChild(el);
+ });
 }
-
-function start() {
-  intro.style.display = "none";
-  wrap.style.display = "block";
-  again.style.display = "none";
-  buildHeart();
-  const total = heart.children.length * 25 + 800;
-  timers.push(setTimeout(() => again.style.display = "block", total));
+function start(){
+ intro.style.display="none";
+ wrap.style.display="block";
+ again.style.display="none";
+ buildHeart();
+ timer=setTimeout(()=>again.style.display="block",heart.children.length*25+700);
 }
-document.getElementById("open").addEventListener("click", start);
-again.addEventListener("click", () => {
-  again.style.display = "none";
-  buildHeart();
-  const total = heart.children.length * 25 + 800;
-  timers.push(setTimeout(() => again.style.display = "block", total));
+document.getElementById("open").addEventListener("click",start);
+again.addEventListener("click",()=>{
+ again.style.display="none";
+ buildHeart();
+ timer=setTimeout(()=>again.style.display="block",heart.children.length*25+700);
 });
 </script>
 </body>
