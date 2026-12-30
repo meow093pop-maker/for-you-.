@@ -1,125 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Для тебя ❤️</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Для тебя ♥</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#050505;color:#ff7188}
-body{min-height:100svh;display:flex;align-items:center;justify-content:center;
-font-family:Arial,"Noto Sans",sans-serif;overflow-x:hidden}
-.screen{width:100%;min-height:100svh;display:flex;flex-direction:column;
-align-items:center;justify-content:center;padding:24px 10px}
-.intro{text-align:center}
-.intro p{color:#aaa;font:14px/1.5 monospace;margin:0 0 24px}
-button{border:1px solid #ff4568;background:#a9002d;color:#fff;padding:14px 25px;
-font-weight:700;letter-spacing:1.5px;cursor:pointer;box-shadow:0 0 18px #a9002d55}
-.heart-wrap{width:min(96vw,620px);display:none}
-.heart{position:relative;width:100%;height:auto;aspect-ratio:1.18/1;margin:auto}
-.word{position:absolute;transform:translate(-50%,-50%) scale(.7);white-space:nowrap;
-opacity:0;color:#ff637a;font-size:clamp(8px,1.8vw,11px);line-height:1;
-font-weight:600;text-shadow:0 0 7px #ff173f55;
-animation:appear .45s cubic-bezier(.18,.8,.25,1) forwards}
-.word:nth-child(3n){color:#ff8b9a}
-.word:nth-child(4n){color:#e83b5c}
-.word:nth-child(7n){color:#ffd0d6}
-@keyframes appear{
-0%{opacity:0;transform:translate(-50%,-50%) scale(.55);filter:blur(2px)}
-70%{opacity:1;transform:translate(-50%,-50%) scale(1.06);filter:blur(0)}
-100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}
-}
-.note{color:#777;font:11px monospace;margin-top:14px;text-align:center}
-.again{display:none;margin:26px auto 0;padding:10px 18px;font-size:11px}
-@media(min-width:600px){.word{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.word{animation-duration:.01ms}}
+html,body{margin:0;background:#050505;color:#ff7188;min-height:100%;font-family:Arial,sans-serif}
+body{min-height:100svh;display:grid;place-items:center}
+main{width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 8px}
+#intro{text-align:center;color:#aaa;font:13px monospace}
+button{margin-top:24px;background:#b00032;border:1px solid #ff496c;color:white;padding:13px 22px;font-weight:bold;letter-spacing:1.2px}
+#stage{display:none;width:min(96vw,610px)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.phrase{font-family:Arial,sans-serif;font-weight:600;font-size:13px;fill:#ff7188;opacity:0;filter:drop-shadow(0 0 4px #ed2448)}
+.phrase:nth-of-type(3n){fill:#ff9aa9}
+.phrase:nth-of-type(4n){fill:#ed4565}
+.phrase:nth-of-type(5n){fill:#ffd0d7}
+.phrase.show{animation:fade .38s ease-out forwards}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.note{font:11px monospace;color:#777;text-align:center;margin-top:12px}
+#again{display:none;margin:24px auto 0;font-size:11px}
 </style>
 </head>
 <body>
-<main class="screen">
-<section class="intro" id="intro">
-<p>для тебя есть одно маленькое сообщение</p>
-<button id="open">ОТКРЫТЬ СООБЩЕНИЕ ♥</button>
-</section>
-<section class="heart-wrap" id="heartWrap" aria-label="Сердце из фраз о любви">
-<div class="heart" id="heart"></div>
+<main>
+<div id="intro">для тебя есть одно маленькое сообщение<br><button id="open">ОТКРЫТЬ СООБЩЕНИЕ ♥</button></div>
+<section id="stage">
+<svg id="svg" viewBox="0 0 600 520" role="img" aria-label="Сердце из фраз на разных языках">
+<defs>
+<clipPath id="heartClip">
+<path d="M300 492 C265 463 42 310 42 174 C42 76 157 30 237 73 C267 89 287 112 300 132 C313 112 333 89 363 73 C443 30 558 76 558 174 C558 310 335 463 300 492 Z"/>
+</clipPath>
+</defs>
+<g id="lines" clip-path="url(#heartClip)"></g>
+</svg>
 <div class="note">♡ для тебя ♡</div>
-<button class="again" id="again">ПОСМОТРЕТЬ ЕЩЁ РАЗ</button>
+<button id="again">ПОСМОТРЕТЬ ЕЩЁ РАЗ</button>
 </section>
 </main>
 <script>
-const phrases=[
-"Я тебя люблю","I love you","Je t’aime","Te amo","Ti amo","Ich liebe dich",
-"사랑해","愛してる","我爱你","Seni seviyorum","Kocham cię","Я тебе кохаю",
-"Σ’ αγαπώ","Anh yêu em","Ik hou van jou","Jag älskar dig","ฉันรักคุณ",
-"愛しています","Aşkım","Я тебя обожаю","Я люблю тебя","Te quiero"
+const phrases=["I love you","Я тебя люблю","Je t’aime","Te amo","Ti amo","Ich liebe dich","사랑해","愛してる","我爱你","Seni seviyorum","Kocham cię","Я тебе кохаю","Σ’ αγαπώ","Anh yêu em","Ik hou van jou","Jag älskar dig","ฉันรักคุณ","愛しています"];
+const rows=[
+[300, 102, 104],[300,124,220],[300,146,340],[300,168,430],
+[300,190,475],[300,212,500],[300,234,510],[300,256,510],
+[300,278,500],[300,300,475],[300,322,435],[300,344,385],
+[300,366,325],[300,388,260],[300,410,190],[300,432,125],[300,454,65]
 ];
-const heart=document.getElementById("heart");
-const intro=document.getElementById("intro");
-const wrap=document.getElementById("heartWrap");
-const again=document.getElementById("again");
-let timer;
-
-function outline(){
- const pts=[];
- for(let i=0;i<240;i++){
-   const t=2*Math.PI*i/240;
-   const x=16*Math.pow(Math.sin(t),3);
-   const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
-   pts.push({x,y});
- }
- return pts;
-}
-const poly=outline();
-function inside(x,y){
- let hit=false;
- for(let i=0,j=poly.length-1;i<poly.length;j=i++){
-  const a=poly[i],b=poly[j];
-  if(((a.y>y)!==(b.y>y)) &&
-    (x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)) hit=!hit;
- }
- return hit;
-}
-function buildHeart(){
- heart.innerHTML="";
- clearTimeout(timer);
- // Regularly spaced positions make a clear, filled heart instead of a tapered triangle.
- const points=[];
- const dx=2.55,dy=2.7;
- for(let y=-16.5;y<=13.5;y+=dy){
-  for(let x=-17;x<=17;x+=dx){
-   if(inside(x,y)) points.push({x,y});
-  }
- }
- // Shuffle appearance order, while keeping the positions fixed in the heart silhouette.
- for(let i=points.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [points[i],points[j]]=[points[j],points[i]];
- }
- points.forEach((p,i)=>{
-  const el=document.createElement("span");
-  el.className="word";
-  el.textContent=phrases[Math.floor(Math.random()*phrases.length)];
-  // Parametric heart bounds: x=-16..16, y=-17..13.5
-  el.style.left=((p.x+18)/36*100)+"%";
-  el.style.top=((13.5-p.y)/31*100)+"%";
-  el.style.animationDelay=(i*.025)+"s";
-  heart.appendChild(el);
+const group=document.getElementById("lines");
+let sequence=[];
+function make(){
+ group.innerHTML=""; sequence=[];
+ let n=0;
+ rows.forEach(([cx,y,width],r)=>{
+   // A short, centered line of complete phrases. SVG textLength spaces them evenly
+   // without allowing one phrase to collide with the next.
+   const count=Math.max(1,Math.floor(width/74));
+   const chosen=[];
+   for(let i=0;i<count;i++) chosen.push(phrases[(r*3+i*5)%phrases.length]);
+   const line=chosen.join("     ");
+   const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+   t.setAttribute("x",cx);t.setAttribute("y",y);t.setAttribute("text-anchor","middle");
+   t.setAttribute("textLength",Math.max(40,width-12));t.setAttribute("lengthAdjust","spacingAndGlyphs");
+   t.setAttribute("class","phrase");t.textContent=line;
+   group.appendChild(t);sequence.push(t);
  });
 }
-function start(){
- intro.style.display="none";
- wrap.style.display="block";
- again.style.display="none";
- buildHeart();
- timer=setTimeout(()=>again.style.display="block",heart.children.length*25+700);
+function run(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("stage").style.display="block";
+ document.getElementById("again").style.display="none";
+ make();
+ sequence.forEach((el,i)=>setTimeout(()=>el.classList.add("show"),i*115));
+ setTimeout(()=>document.getElementById("again").style.display="block",sequence.length*115+500);
 }
-document.getElementById("open").addEventListener("click",start);
-again.addEventListener("click",()=>{
- again.style.display="none";
- buildHeart();
- timer=setTimeout(()=>again.style.display="block",heart.children.length*25+700);
-});
+document.getElementById("open").onclick=run;
+document.getElementById("again").onclick=run;
 </script>
 </body>
 </html>
